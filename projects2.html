@@ -1,154 +1,614 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <title>River's Projects</title>
-    <link rel="stylesheet" type="text/css" href="project2styles.css">
-    <link rel="stylesheet" href="https://use.typekit.net/yia0djm.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
-    <style>
-        @media only screen and (max-width: 1500px) {
-        .text{
-         font-size: 2vw;
-        }
-     }
-/* CSS for modal popup */
-.modal {
- display: none;
- position: fixed;
- z-index: 1;
- padding-top: 100px;
- left: 0;
- top: 0;
- width: 100%;
- height: 100%;
- overflow: auto;
- background-color: rgba(0,0,0,0.5);
-}
+	<head>
+		<meta charset="utf-8">
+			<meta name="viewport" content="width=device-width,initial-scale=1">
+				<meta name="description" content="Selected projects by River Carley across games, graphic design, print, websites, and advertising.">
+					<title>Projects — River Carley</title>
+					<link rel="preconnect" href="https://fonts.googleapis.com">
+						<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+							<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+								<style>
+									:root{--bg:#f1f0eb;--ink:#171816;--muted:#72736d;--line:#c9c9c0;--accent:#d8ff3e;--paper:#faf9f5}
+									*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif}
+									a{color:inherit}.site-header{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--bg)}
+									.brand{font-weight:800;letter-spacing:-.06em;text-decoration:none;font-size:20px}.nav{display:flex;align-items:center;gap:25px}.nav a{font-size:12px;text-decoration:none;color:#55574f}.nav a:hover{color:#000}.menu{display:none;background:transparent;border:1px solid var(--line);padding:10px;font:inherit}
+									main{width:100%;max-width:none;margin:0;padding:0}.projects-page{width:100%;min-width:0;overflow-x:hidden}.projects-page .projects-main{display:block;width:100%;max-width:none!important;margin:0;padding-left:clamp(20px,3vw,48px);padding-right:clamp(20px,3vw,48px)}.projects-page .project-grid{width:100%;min-width:0}.projects-page .project-card[hidden]{display:none!important}.intro{padding:90px 0 55px;display:grid;grid-template-columns:1.5fr 1fr;gap:5vw;align-items:end;border-bottom:1px solid var(--line)}
+									.eyebrow,.project-number,.category,.filter,.footer-note{font:11px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+									.eyebrow{color:var(--muted);margin:0 0 22px}.intro h1{font-size:clamp(58px,10vw,142px);line-height:.83;letter-spacing:-.095em;margin:0;font-weight:700}.intro h1 span{display:block;color:#85867e}
+									.intro-aside{max-width:330px;justify-self:end;font-size:14px;line-height:1.75;color:#55574f}.intro-aside strong{display:block;color:var(--ink);font-size:12px;margin-bottom:12px}
+									.toolbar{display:flex;justify-content:space-between;align-items:center;padding:24px 0 18px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);border-radius:99px;background:transparent;padding:9px 14px;cursor:pointer;color:#55574f}.filter:hover,.filter.active{background:var(--ink);border-color:var(--ink);color:white}.count{font:11px "DM Mono",monospace;color:var(--muted)}
+									.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-bottom:90px}
+									.project-card{background:var(--paper);border:1px solid var(--line);min-width:0;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}.project-card:hover{border-color:#777}.card-top{display:flex;justify-content:space-between;padding:15px 17px;border-bottom:1px solid #e2e1da}.project-number{color:#999}.category{color:#686a62}
+									.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#e4e3dc;overflow:hidden}.gallery-image{border:0;padding:0;background:#e8e7e1;cursor:zoom-in;min-width:0;overflow:hidden;aspect-ratio:4/3}.gallery-image:first-child:nth-last-child(1){grid-column:1/-1;aspect-ratio:16/8}.gallery-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s}.gallery-image:hover img{transform:scale(1.035)}
+									.project-copy{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}.project-copy h2{font-size:clamp(21px,2.3vw,31px);letter-spacing:-.055em;line-height:1.05;margin:0 0 12px}.project-copy p{font-size:13px;line-height:1.7;color:#66675f;max-width:58ch;margin:0 0 22px}.project-links{display:flex;gap:9px 18px;flex-wrap:wrap;margin-top:auto}.project-link{font:11px "DM Mono",monospace;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #999;padding-bottom:4px}.project-link:hover{border-color:var(--ink)}
+									.empty{display:none;padding:40px 0}.footer{border-top:1px solid var(--line);padding:25px 5vw;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+									.lightbox{display:none;position:fixed;inset:0;z-index:20;background:rgba(15,16,14,.94);align-items:center;justify-content:center;padding:5vw}.lightbox.open{display:flex}.lightbox img{max-width:100%;max-height:88vh;object-fit:contain}.lightbox-close{position:absolute;right:28px;top:18px;color:white;background:none;border:0;font-size:38px;cursor:pointer}
+									@media(max-width:760px){.site-header{height:65px;padding:0 6vw}.nav{display:none}.menu{display:block}.intro{padding:65px 0 35px;grid-template-columns:1fr;gap:30px}.intro h1{font-size:clamp(60px,18vw,110px)}.intro-aside{justify-self:start;max-width:500px}.toolbar{align-items:flex-start;gap:15px;flex-direction:column}.project-grid{grid-template-columns:1fr;gap:14px;padding-bottom:55px}.project-copy{padding:19px}.project-copy h2{font-size:27px}.footer{padding:22px 6vw;gap:15px;flex-wrap:wrap}}
+									@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
-.modal-content {
- margin: auto;
- display: block;
- width: auto;
- max-height: 10vh;
- max-width: 35vw;
-}
-
-.modal img {
- width: 100%;
- height: auto;
-}
-
-.close {
- color: white;
- position: absolute;
- top: 10px;
- right: 25px;
- font-size: 35px;
- font-weight: bold;
-}
-</style>
- 
-</head>
-<body>
-    <div class="header-background">
-        <select onchange="window.location.href=this.value">
-            <option value="" disabled selected>Menu</option>
-            <option value="index.html">Home</option>
-            <option value="orders.html">Orders</option>
-             <option value="https://mrr1v3r.artstation.com/store/prints">Shop</option>
-            <option value="illustrations.html">Art🔒</option>
-            <option value="animations.html">Videos🔒</option>
-            <option value="logos.html">Logos🔒</option>
-            <option value="models.html">Models🔒</option>
-          
-        </select>
-
-    <!-- <section class="container"><div class="speaker" id="speaker0"><h1>Research Methods for Graphic Design</h1></div><div class="speaker" id="speaker1"><div class="column"><div class="image-container"><img src="images/small/anther/small_0004_foreign-architecture-4.png" alt="Image 1"> <img src="images/small/anther/small_0005_foreign-architecture-3.png" alt="Image 1"><img src="images/small/anther/small_0014_cardkits-2.png" alt="Image 1"><img src="images/small/anther/small_0015_cardkits-1.png" alt="Image 1"><img src="images/small/anther/small_0018_Anther-6-2200x1467.png" alt="Image 1"><img src="images/small/anther/small_0020_1-(8).png" alt="Image 1"><img src="images/small/anther/small_0021_1-(7).png" alt="Image 1"></div></div><div class="info"><h3>Anther Kiley</h3><p>September 25, 2023<br>3:10pm <br>100 McCaul St., Room 230<br><br>Anther Kiley is a designer, artist, and educator living and practicing in Providence, RI. He teaches in the graphic design department at RISD while maintaining a professional graphic design practice and a robust studio art practice. If that’s not enough he also runs Card Kits—a line of sustainable architectural children’s toys inspired by own childhood. His work explores the symbolic and poetic aspects of functionalist forms in the built environment through sculpture, photography, digital image making, and collage</p><a href="http://antherkiley.com/" target="_blank">Visit Anther Kiley's Website</a></div></div><div class="speaker" id="speaker2"><div class="column"><div class="image-container"><img src="images/small/emi/small_0008_kb11-1024x712.png" alt="Image 2"><img src="images/small/emi/small_0042_ByunByun3-1024x1024.png" alt="Image 2"><img src="images/small/emi/small_0045_AT10-1024x712.png" alt="Image 2"><img src="images/small/emi/small_0057_8-1024x1280.png" alt="Image 2"><img src="images/small/emi/small_0060_7-1024x1280.png" alt="Image 2"><img src="images/small/emi/small_0062_7-1-1024x1280.png" alt="Image 2"><img src="images/small/emi/small_0141_SD_1-1024x1024.png" alt="Image 2"></div></div><div class="info"><h3>Emi Takahashi & Michelle Kuan</h3><p>October 23, 2023<br>3:10pm<br>100 McCaul St., Room 230<br><br>Emi Takahashi is an artist and graphic designer based in Toronto. Her practice involves experimenting with alternative & analog forms of image-making, glyph & type design, archival projects, and multidisciplinary collaborations. Michelle Kuan is a Chinese Canadian artist, designer, and writer based in Montréal. Working between social practice, digital arts, and experimental publishing, she explores novel ways of documenting personal and collective narratives, the power of somatic memory, and decolonial archival futures. Their research laden practices operate both individually and collectively to create a mix of client-based and self-initiated work such as their here-there stories project devoted to collecting the stories of the asian canadian diaspora.</p><a href="https://emitakahashi.ca/" target="_blank">Visit Emi Talahashi & Michelle Kuan's Website</a></div></div><div class="speaker" id="speaker3"><div class="column"><div class="image-container"><img src="images/small/eroon/small_0003_mlid-og-2400x-q90.png" alt="Image 3"><img src="images/small/eroon/small_0004_logocolorvariations-2400x-q90.png" alt="Image 3"><img src="images/small/eroon/small_0007_isopt-0-2400x-q90.png" alt="Image 3"><img src="images/small/eroon/small_0010_framework-4-2400x-q90.png" alt="Image 3"><img src="images/small/eroon/small_0014_apap-1-2400x-q90.png" alt="Image 3"><img src="images/small/eroon/small_0016_1-10-100-3-2400x-q90.png" alt="Image 3"><img src="images/small/eroon/small_0017_1-10-100-0-2400x-q90.png" alt="Image 3"></div></div><div class="info"><h3>E Roon Kang</h3><p>November 13, 2023<br>3:10pm<br>Via Zoom<br><br>E Roon Kang operates Math Practice, an interdisciplinary design and research studio with interest in studying, evaluating, and criticizing everyday systems and their pursuit of efficiency. He is also a co-founder of 908A a research initiative and consultancy that focuses on constructing new design tools. E Roon is the Chair and Associate Professor of Graphic Design at California College of the Arts. Previously, he served as the director of BFA Communication Design at Parsons School of Design, from 2017 to 2020. He was appointed as TED Senior Fellow and worked as a research fellow at SENSEable City Laboratory of MIT.</p><a href="https://eroonkang.com/" target="_blank">Visit E Roon Kang's Website</a><a href="https://math-practice.org/" target="_blank">Visit Math Practice Website</a><a href="https://908a.org/" target="_blank">Visit 908a Website</a></div></div><div class="speaker" id="speaker4"><div class="column"><div class="image-container"><img src="images/small/aubin/small_0000_SA_HB_LR_ActOfRollingSomething_01-1-scaled-1920x840.png" alt="Image 4"><img src="images/small/aubin/small_0001_SA_HB_LR_fart_01-2-scaled-1920x840.png" alt="Image 4"><img src="images/small/aubin/small_0002_images.png" alt="Image 4"><img src="images/small/aubin/small_0003_download.png" alt="Image 4"><img src="images/small/aubin/small_0004_download-(1).png" alt="Image 4"><img src="images/small/aubin/small_0007_1-(1).png" alt="Image 4"><img src="images/small/aubin/small_0006_1-(1).png" alt="Image 4"></div></div><div class="info"><h3>Sebastian Aubin</h3><p>December 4, 2023<br>3:10pm<br>100 McCaul St., Room 230<br><br>Aubin has done publications for numerous artists, organizations and art galleries in Winnipeg, Montréal and Ottawa, including Plug In ICA Close Encounters, the next 500 years, Terrance Houle, KC Adams, Carleton University Art Gallery, Thunder Bay Art Gallery, and Art Gallery of South Western Manitoba. Aubin is one of the founding members of the ITWÉ collective that is dedicated to research, creation, production and education of Aboriginal digital culture. Currently based in Montréal, QC, Sébastien Aubin is a proud member of the Opaskwayak Cree Nation in Manitoba.</p><a href="https://saubin.ca/" target="_blank">Visit Sebastian Aubin's Website</a></div></div></section> -->
-
-    <section class="container"><div class="speaker" id="speaker0"><h1>Past Projects</h1></div><div class="speaker" id="speaker1"><div class="column"><div class="image-container"><img src="images/projects/strechingVr (1).jpg" alt="Image 1"> <img src="images/projects/strechingVr (2).jpg" alt="Image 1"><img src="images/projects/strechingVr (3).jpg"alt="Image 1"><img src="images/projects/strechingVr (4).jpg" alt="Image 1"><img src="images/projects/strechingVr (5).jpg" alt="Image 1"><img src="images/projects/strechingVr (6).jpg" alt="Image 1"></div></div><div class="info"><h3>Stretching VR -game</h3><p>I created this game for my Capstone project at Sheridan. It is a VR exercise game, based around mini games.</p><a href="https://store.steampowered.com/app/782420/RHCs_StretchingVr/" target="_blank">Visit Stretching VR Store Page</a></div></div><div class="speaker" id="speaker2"><div class="column"><div class="image-container"><img src="images/projects/book suggester (1).png" alt="Image 2"><img src="images/projects/book suggester (2).png" alt="Image 2"><img src="images/projects/book suggester (3).png" alt="Image 2"><img src="images/projects/book suggester (4).png" alt="Image 2"></div></div><div class="info"><h3>Book Suggester Website -website</h3><p>A project I completed in the second half of second year at OCADU. It is a book suggestion quiz based on the books I read that year. It works on mobile and browser, but I prefer mobile.</p><a href="https://rivercarley.github.io/quiz/" target="_blank">Visit Book Suggester Website</a></div></div><div class="speaker" id="speaker3"><div class="column"><div class="image-container"><img src="images/projects/zine (1).jpg" alt="Image 3"><img src="images/projects/zine (2).jpg" alt="Image 3"><img src="images/projects//zine (3).jpg" alt="Image 3"><img src="images/projects//zine (4).jpg" alt="Image 3"><img src="images/projects//zine (5).jpg" alt="Image 3"></div></div><div class="info"><h3>Book Suggester Zine -print</h3><p>A project I completed in the second half of second year at OCADU. It is a accompaniment to the Book Suggester website. It's an 8 page zine printed on a Risograph with just two inks. The back is a poster. The title is a link that takes you to the website it was based on.</p></div></div><div class="speaker" id="speaker4"><div class="column"><div class="image-container"><img src="images/projects/draingcollector (1).jpg" alt="Image 4"><img src="images/projects/draingcollector (2).jpg" alt="Image 4"><img src="images/projects/draingcollector (3).jpg" alt="Image 4"><img src="images/projects/draingcollector (4).jpg" alt="Image 4"></div></div><div class="info"><h3>The Drain Collector -game</h3><p>A project I completed in third year at Sheridan. It's a one to two player game.</p><a href="https://store.steampowered.com/app/778980/The_Drain_Collector/" target="_blank">Visit The Drain Collector Store Page</a></div></div><div class="speaker" id="speaker5"><div class="column"><div class="image-container"><img src="images/projects/shatter (1).png" alt="Image 4"><img src="images/projects/shatter (2).png" alt="Image 4"><img src="images/projects/shatter (3).png" alt="Image 4"><img src="images/projects/shatter (4).png" alt="Image 4"><img src="images/projects/shatter (5).png" alt="Image 4"><img src="images/projects/shatter (6).png" alt="Image 4"></div></div><div class="info"><h3>Shatter Scale -game</h3><p>A project I completed in the second half of third year at Sheridan. I was intending to use as my capstone project. It's an endless climber VR game.</p><a href="https://www.youtube.com/watch?v=sWkHf9_cDQU" target="_blank">Visit Shatter Scale GamePlay Video</a></div></div><div class="speaker" id="speaker6"><div class="column"><div class="image-container"><img src="images/projects/eyes (1).png" alt="Image 4"><img src="images/projects/eyes (2).png" alt="Image 4"><img src="images/projects/eyes (3).png" alt="Image 4"><img src="images/projects/eyes (4).png" alt="Image 4"><img src="images/projects/eyes (5).png" alt="Image 4"></div></div><div class="info"><h3>Eyes of March -game</h3><p>A project I completed in third year at Sheridan. It's a VR game which uses only the headset. It was the first game I released.</p><a href="https://r1v1r.itch.io/eyesofmarch4" target="_blank">Visit The Eyes of March Store Page</a></div></div><div class="speaker" id="speaker7"><div class="column"><div class="image-container"><img src="images/projects/rm (1).png" alt="Image 4"><img src="images/projects/rm (2).png" alt="Image 4"><img src="images/projects/rm (3).png" alt="Image 4"><img src="images/projects/rm (4).png" alt="Image 4"><img src="images/projects/rm (5).png" alt="Image 4"><img src="images/projects/rm (6).png" alt="Image 4"></div></div><div class="info"><h3>Research Methods Lecture Series Poster -website</h3><p>A project I completed in the second half of second year at OCADU. It's an interactive poster for a lecture series in the class Research Methods for Graphic Design. One of the main features of the website and requirements for the project was to make it work on all screen sizes and orientations and change the layout based on screen size.</p><a href="https://rivercarley.github.io/posterthree/" target="_blank">Visit The  Interactive Posters Web Page</a></div></div><div class="speaker" id="speaker8"><div class="column"><div class="image-container"><img src="images/projects/sens (4).jpg" alt="Image 4"><img src="images/projects/sens (3).jpg" alt="Image 4"><img src="images/projects/sens (1).jpg" alt="Image 4"></div></div><div class="info"><h3>Sensorial 02 Project -physical visualization</h3><p>A sensorial project done in third year at OCADU. The project was designed as a companion piece to the booklet below with the intention of showing data in a way beyond just visually. My project is the measurement of 02 created and consumed by the body and different plants using colored water.</p></div></div><div class="speaker" id="speaker9"><div class="column"><div class="image-container"><img src="images/projects/booklet (2).jpg" alt="Image 4"><img src="images/projects/booklet (1).jpg" alt="Image 4"><img src="images/projects/booklet (3).jpg" alt="Image 4"><img src="images/projects/booklet (4).jpg" alt="Image 4"><img src="images/projects/booklet (5).jpg" alt="Image 4"><img src="images/projects/booklet (6).jpg" alt="Image 4"><img src="images/projects/booklet (7).jpg" alt="Image 4"><img src="images/projects/booklet (8).jpg" alt="Image 4"><img src="images/projects/booklet (9).jpg" alt="Image 4"><img src="images/projects/booklet (10).jpg" alt="Image 4"><img src="images/projects/booklet (11).jpg" alt="Image 4"><img src="images/projects/booklet (12).jpg" alt="Image 4"></div></div><div class="info"><h3>House Plant Handbook -print</h3><p>A booklet created in third year at OCADU that shows the information on growing, maintaining, and just general interest info on house plants.</p><a href="images/projects/1001.pdf" target="_blank">Open PDF in New Tab</a></div></div><div class="speaker" id="speaker10"><div class="column"></div><div class="info"><h3>No Poverty Magazine Spreads -print</h3><p>I created a 4 page magazine spread that shows info graphics for poverty stats. This was a school project and was in connection to the UN's global action goals </p><a href="images/projects/tabloid ID Poverty8.pdf" target="_blank">Open PDF in New Tab</a></div></div><div class="speaker" id="speaker11"><div class="column"></div><div class="info"><h3>No Poverty Campaign -video</h3><p>This is a campaign I created to go along with the magazine spread made up of 4 posters and 2 videos about poverty in Canada.</p><a href="images/projects/PRINT SMALL POSTER.pdf" target="_blank">Open PDF in New Tab</a><a href="https://youtu.be/d8tmmdsSvUo" target="_blank">Veiw Video One</a>><a href="https://youtu.be/UZepSux7o7Q" target="_blank">Veiw Video Two</a></div></div><div class="speaker" id="speaker12"><div class="column"><div class="image-container"><img src="images/projects/POSTER1.7jpg.jpg" alt="Image 1"><img src="images/projects/POSTER1.7jpg2.jpg" alt="Image 1"></div></div><div class="info"><h3>DOMO DECO Custom Font -typeface</h3><p>I created this font using Illustrator and FontLab. It was a school project and I wanted to create something that was orginal, Art Deco, and Occult styled. Below is a poster I created as part of the project to show the font in use. The poster is double sided and can be rotated to both portrait or landscape orientation.</p><a href="images/projects/RIVER_CARLEY_DOMODECO.otf" target="_blank">Domo Deco OTF file download</a><a href="images/projects/Carley_River_3003_Assn2.pdf" target="_blank">Domo Deco work in progress type booklet</a></div></div><div class="speaker" id="speaker14"><div class="column"></div><div class="info"><h3>Story Mode -logo</h3><p>I made the logo for this clothing company.</p><a href="https://comeplaystorymode.com" target="_blank">link to website</a></div></div><div class="speaker" id="speaker15"><div class="column"></div><div class="info"><h3>Stay Put -logo</h3><p>I made the logo for this contracting company.</p><a href="https://stayput.ca/" target="_blank">link to website</a></div></div>
-		<div class="speaker" id="speaker16">
-			<div class="column"></div>
-			<div class="info">
-				<h3>SAMSUNG - advertising</h3>
-				<div class="samsung-grid">
-				<img src="images/projects/SAMSUNG_groceryemail_1080x1080_EN.jpg" alt="Image 1">
-					 </div>
+									/* Desktop 200% visual scale; mobile remains at its normal scale. */
+									@media (min-width: 761px) {
+									html { overflow-x: hidden; }
+									body {
+									zoom: 2;
+									width: 50%;
+									}
+									.site-header,
+									.footer {
+									padding-left: 2.5vw;
+									padding-right: 2.5vw;
+									}
+									.projects-page .projects-main {
+									padding-left: 2.5vw;
+									padding-right: 2.5vw;
+									}
+									}
+								</style>
+	</head>
+	<body class="projects-page">
+		<header class="site-header">
+			<a class="brand" href="index.html">
+				RIVER CARLEY<span aria-hidden="true">®</span>
+			</a>
+			<nav class="nav" aria-label="Main navigation">
+				<a href="index.html">Home</a>
+				<a href="orders.html">Orders</a>
+				<a href="https://mrr1v3r.artstation.com/store/prints" target="_blank" rel="noopener">Shop ↗</a>
+				<a href="illustrations.html">Art</a>
+				<a href="animations.html">Videos</a>
+				<a href="logos.html">Logos</a>
+				<a href="models.html">Models</a>
+			</nav>
+			<select class="menu" aria-label="Navigation" onchange="if(this.value)location.href=this.value">
+				<option value="">Menu</option>
+				<option value="index.html">Home</option>
+				<option value="orders.html">Orders</option>
+				<option value="https://mrr1v3r.artstation.com/store/prints">Shop</option>
+				<option value="illustrations.html">Art</option>
+				<option value="animations.html">Videos</option>
+				<option value="logos.html">Logos</option>
+				<option value="models.html">Models</option>
+			</select>
+		</header>
+		<main class="projects-main">
+			<section class="intro">
+				<div>
+					<p class="eyebrow">Selected work / 2016—2026</p>
+					<h1>
+						Past<span>Projects.</span>
+					</h1>
+				</div>
+				<div class="intro-aside">
+					<strong>ART · DESIGN · DEVELOPMENT</strong>A collection of work across games, interactive experiences, graphic design, print, type, and advertising. A selection of projects from school and professional practice.
+				</div>
+			</section>
+			<div class="toolbar">
+				<div class="filters" role="group" aria-label="Filter projects">
+					<button class="filter active" data-filter="all">All work</button>
+					<button class="filter" data-filter="game">Games</button>
+					<button class="filter" data-filter="website">Web</button>
+					<button class="filter" data-filter="print">Print</button>
+					<button class="filter" data-filter="advertising">Advertising</button>
+					<button class="filter" data-filter="video">Video</button>
+					<button class="filter" data-filter="logo">Logos</button>
+					<button class="filter" data-filter="typeface">Type</button>
+				</div>
+				<span class="count" id="count">19 PROJECTS</span>
 			</div>
-		</div>
-		<div class="speaker" id="speaker17">
-			<div class="column"></div>
-			<div class="info">
-				<h3>GOOGLE - advertising</h3>
-				<p>An ad I put together for Google.</p>
-				<br></br>
-				<div class="google-grid">
-					<img src="images/projects/GOOGLE_ds_HORIZONTAL_v1_EN.jpg" alt="Image 1">
-						<img src="images/projects/GOOGLE_ds_HORIZONTAL_v1_fr.jpg" alt="Image 2">
-						
-        </div>
-			</div>
-		</div>
-		<div class="speaker" id="speaker18">
-			<div class="column"></div>
-			<div class="info">
-				<h3>Disney - advertising</h3>
-				<p>An ad I put together for Disney.</p>
-				<br></br>
-				<div class="google-grid">
-					<img src="images/projects/tstand working document.jpg" alt="Image 1">
-						<img src="images/projects/tstand working document2.jpg" alt="Image 2">
-							
-        </div>
-			</div>
-		</div>
-		<div class="speaker" id="speaker19">
-			<div class="column"></div>
-			<div class="info">
-				<h3>No Name Mobile - Video</h3>
-				<a href="https://youtube.com/shorts/eIZ9sD3VsVs?feature=share" target="_blank">Veiw No Name Mobile Video Example</a>
-			</div>
-		</div>
-		<div class="speaker" id="speaker20">
-			<div class="column"></div>
-			<div class="info">
-				<h3>The Mobile Shop - Video</h3>
-				<a href="https://youtube.com/shorts/SKghNXxBN5E" target="_blank">View The Mobile Shop Video Example</a>
-			</div>
-		</div>
-		</section>
+			<section class="project-grid" id="projectGrid" aria-label="Projects">
+				<article class="project-card" data-category="game">
+					<div class="card-top">
+						<span class="project-number">01</span>
+						<span class="category">Game</span>
+					</div>
+					<div class="gallery">
+						<button class="gallery-image" type="button" aria-label="Enlarge Stretching VR image">
+							<img loading="lazy" src="images/projects/strechingVr (1).jpg" alt="Stretching VR project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Stretching VR image">
+							<img loading="lazy" src="images/projects/strechingVr (2).jpg" alt="Stretching VR project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Stretching VR image">
+							<img loading="lazy" src="images/projects/strechingVr (3).jpg" alt="Stretching VR project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Stretching VR image">
+							<img loading="lazy" src="images/projects/strechingVr (4).jpg" alt="Stretching VR project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Stretching VR image">
+							<img loading="lazy" src="images/projects/strechingVr (5).jpg" alt="Stretching VR project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Stretching VR image">
+							<img loading="lazy" src="images/projects/strechingVr (6).jpg" alt="Stretching VR project image">
+						</button>
+					</div>
+					<div class="project-copy">
+						<h2>Stretching VR</h2>
+						<p>A VR exercise game created for my Sheridan capstone project, built around a collection of mini games.</p>
+						<div class="project-links">
+							<a class="project-link" href="https://store.steampowered.com/app/782420/RHCs_StretchingVr/" target="_blank" rel="noopener">
+								Visit Steam page <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="website">
+					<div class="card-top">
+						<span class="project-number">02</span>
+						<span class="category">Website</span>
+					</div>
+					<div class="gallery">
+						<button class="gallery-image" type="button" aria-label="Enlarge Book Suggester image">
+							<img loading="lazy" src="images/projects/book suggester (1).png" alt="Book Suggester project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Book Suggester image">
+							<img loading="lazy" src="images/projects/book suggester (2).png" alt="Book Suggester project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Book Suggester image">
+							<img loading="lazy" src="images/projects/book suggester (3).png" alt="Book Suggester project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Book Suggester image">
+							<img loading="lazy" src="images/projects/book suggester (4).png" alt="Book Suggester project image">
+						</button>
+					</div>
+					<div class="project-copy">
+						<h2>Book Suggester</h2>
+						<p>A book suggestion quiz based on the books I read that year. Created in the second half of my second year at OCADU. It works on mobile and desktop, though I prefer the mobile experience.</p>
+						<div class="project-links">
+							<a class="project-link" href="https://rivercarley.github.io/quiz/" target="_blank" rel="noopener">
+								Visit website <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="print">
+					<div class="card-top">
+						<span class="project-number">03</span>
+						<span class="category">Print</span>
+					</div>
+					<div class="gallery">
+						<button class="gallery-image" type="button" aria-label="Enlarge Book Suggester Zine image">
+							<img loading="lazy" src="images/projects/zine (1).jpg" alt="Book Suggester Zine project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Book Suggester Zine image">
+							<img loading="lazy" src="images/projects/zine (2).jpg" alt="Book Suggester Zine project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Book Suggester Zine image">
+							<img loading="lazy" src="images/projects/zine (3).jpg" alt="Book Suggester Zine project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Book Suggester Zine image">
+							<img loading="lazy" src="images/projects/zine (4).jpg" alt="Book Suggester Zine project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Book Suggester Zine image">
+							<img loading="lazy" src="images/projects/zine (5).jpg" alt="Book Suggester Zine project image">
+						</button>
+					</div>
+					<div class="project-copy">
+						<h2>Book Suggester Zine</h2>
+						<p>An eight page Risograph zine made with two inks as a companion to the Book Suggester website. The back unfolds into a poster.</p>
+						<div class="project-links"></div>
+					</div>
+				</article>
+				<article class="project-card" data-category="game">
+					<div class="card-top">
+						<span class="project-number">04</span>
+						<span class="category">Game</span>
+					</div>
+					<div class="gallery">
+						<button class="gallery-image" type="button" aria-label="Enlarge The Drain Collector image">
+							<img loading="lazy" src="images/projects/draingcollector (1).jpg" alt="The Drain Collector project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge The Drain Collector image">
+							<img loading="lazy" src="images/projects/draingcollector (2).jpg" alt="The Drain Collector project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge The Drain Collector image">
+							<img loading="lazy" src="images/projects/draingcollector (3).jpg" alt="The Drain Collector project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge The Drain Collector image">
+							<img loading="lazy" src="images/projects/draingcollector (4).jpg" alt="The Drain Collector project image">
+						</button>
+					</div>
+					<div class="project-copy">
+						<h2>The Drain Collector</h2>
+						<p>A one to two player game created in my third year at Sheridan.</p>
+						<div class="project-links">
+							<a class="project-link" href="https://store.steampowered.com/app/778980/The_Drain_Collector/" target="_blank" rel="noopener">
+								Visit Steam page <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="game">
+					<div class="card-top">
+						<span class="project-number">05</span>
+						<span class="category">Game</span>
+					</div>
+					<div class="gallery">
+						<button class="gallery-image" type="button" aria-label="Enlarge Shatter Scale image">
+							<img loading="lazy" src="images/projects/shatter (1).png" alt="Shatter Scale project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Shatter Scale image">
+							<img loading="lazy" src="images/projects/shatter (2).png" alt="Shatter Scale project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Shatter Scale image">
+							<img loading="lazy" src="images/projects/shatter (3).png" alt="Shatter Scale project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Shatter Scale image">
+							<img loading="lazy" src="images/projects/shatter (4).png" alt="Shatter Scale project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Shatter Scale image">
+							<img loading="lazy" src="images/projects/shatter (5).png" alt="Shatter Scale project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Shatter Scale image">
+							<img loading="lazy" src="images/projects/shatter (6).png" alt="Shatter Scale project image">
+						</button>
+					</div>
+					<div class="project-copy">
+						<h2>Shatter Scale</h2>
+						<p>An endless climber VR game developed during the second half of my third year at Sheridan. I originally intended it to become my capstone project.</p>
+						<div class="project-links">
+							<a class="project-link" href="https://www.youtube.com/watch?v=sWkHf9_cDQU" target="_blank" rel="noopener">
+								Watch gameplay <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="game">
+					<div class="card-top">
+						<span class="project-number">06</span>
+						<span class="category">Game</span>
+					</div>
+					<div class="gallery">
+						<button class="gallery-image" type="button" aria-label="Enlarge Eyes of March image">
+							<img loading="lazy" src="images/projects/eyes (1).png" alt="Eyes of March project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Eyes of March image">
+							<img loading="lazy" src="images/projects/eyes (2).png" alt="Eyes of March project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Eyes of March image">
+							<img loading="lazy" src="images/projects/eyes (3).png" alt="Eyes of March project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Eyes of March image">
+							<img loading="lazy" src="images/projects/eyes (4).png" alt="Eyes of March project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Eyes of March image">
+							<img loading="lazy" src="images/projects/eyes (5).png" alt="Eyes of March project image">
+						</button>
+					</div>
+					<div class="project-copy">
+						<h2>Eyes of March</h2>
+						<p>A VR game controlled entirely through the headset. It was the first game I released.</p>
+						<div class="project-links">
+							<a class="project-link" href="https://r1v1r.itch.io/eyesofmarch4" target="_blank" rel="noopener">
+								Visit game page <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="website">
+					<div class="card-top">
+						<span class="project-number">07</span>
+						<span class="category">Website</span>
+					</div>
+					<div class="gallery">
+						<button class="gallery-image" type="button" aria-label="Enlarge Research Methods Lecture Series Poster image">
+							<img loading="lazy" src="images/projects/rm (1).png" alt="Research Methods Lecture Series Poster project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Research Methods Lecture Series Poster image">
+							<img loading="lazy" src="images/projects/rm (2).png" alt="Research Methods Lecture Series Poster project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Research Methods Lecture Series Poster image">
+							<img loading="lazy" src="images/projects/rm (3).png" alt="Research Methods Lecture Series Poster project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Research Methods Lecture Series Poster image">
+							<img loading="lazy" src="images/projects/rm (4).png" alt="Research Methods Lecture Series Poster project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Research Methods Lecture Series Poster image">
+							<img loading="lazy" src="images/projects/rm (5).png" alt="Research Methods Lecture Series Poster project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Research Methods Lecture Series Poster image">
+							<img loading="lazy" src="images/projects/rm (6).png" alt="Research Methods Lecture Series Poster project image">
+						</button>
+					</div>
+					<div class="project-copy">
+						<h2>Research Methods Lecture Series Poster</h2>
+						<p>An interactive poster for a lecture series created for Research Methods for Graphic Design at OCADU. The project was designed to adapt its layout across screen sizes and orientations.</p>
+						<div class="project-links">
+							<a class="project-link" href="https://rivercarley.github.io/posterthree/" target="_blank" rel="noopener">
+								Visit interactive poster <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="physical visualization">
+					<div class="card-top">
+						<span class="project-number">08</span>
+						<span class="category">Physical visualization</span>
+					</div>
+					<div class="gallery">
+						<button class="gallery-image" type="button" aria-label="Enlarge Sensorial 02 Project image">
+							<img loading="lazy" src="images/projects/sens (4).jpg" alt="Sensorial 02 Project project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Sensorial 02 Project image">
+							<img loading="lazy" src="images/projects/sens (3).jpg" alt="Sensorial 02 Project project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Sensorial 02 Project image">
+							<img loading="lazy" src="images/projects/sens (1).jpg" alt="Sensorial 02 Project project image">
+						</button>
+					</div>
+					<div class="project-copy">
+						<h2>Sensorial 02 Project</h2>
+						<p>A sensorial project created in third year at OCADU as a companion to the House Plant Handbook. It visualizes the oxygen created and consumed by the body and different plants using coloured water.</p>
+						<div class="project-links"></div>
+					</div>
+				</article>
+				<article class="project-card" data-category="print">
+					<div class="card-top">
+						<span class="project-number">09</span>
+						<span class="category">Print</span>
+					</div>
+					<div class="gallery">
+						<button class="gallery-image" type="button" aria-label="Enlarge House Plant Handbook image">
+							<img loading="lazy" src="images/projects/booklet (1).jpg" alt="House Plant Handbook project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge House Plant Handbook image">
+							<img loading="lazy" src="images/projects/booklet (2).jpg" alt="House Plant Handbook project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge House Plant Handbook image">
+							<img loading="lazy" src="images/projects/booklet (3).jpg" alt="House Plant Handbook project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge House Plant Handbook image">
+							<img loading="lazy" src="images/projects/booklet (4).jpg" alt="House Plant Handbook project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge House Plant Handbook image">
+							<img loading="lazy" src="images/projects/booklet (5).jpg" alt="House Plant Handbook project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge House Plant Handbook image">
+							<img loading="lazy" src="images/projects/booklet (6).jpg" alt="House Plant Handbook project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge House Plant Handbook image">
+							<img loading="lazy" src="images/projects/booklet (7).jpg" alt="House Plant Handbook project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge House Plant Handbook image">
+							<img loading="lazy" src="images/projects/booklet (8).jpg" alt="House Plant Handbook project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge House Plant Handbook image">
+							<img loading="lazy" src="images/projects/booklet (9).jpg" alt="House Plant Handbook project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge House Plant Handbook image">
+							<img loading="lazy" src="images/projects/booklet (10).jpg" alt="House Plant Handbook project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge House Plant Handbook image">
+							<img loading="lazy" src="images/projects/booklet (11).jpg" alt="House Plant Handbook project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge House Plant Handbook image">
+							<img loading="lazy" src="images/projects/booklet (12).jpg" alt="House Plant Handbook project image">
+						</button>
+					</div>
+					<div class="project-copy">
+						<h2>House Plant Handbook</h2>
+						<p>A third year OCADU booklet about growing, maintaining, and learning about house plants.</p>
+						<div class="project-links">
+							<a class="project-link" href="1001.pdf" target="_blank" rel="noopener">
+								Open PDF <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="print">
+					<div class="card-top">
+						<span class="project-number">10</span>
+						<span class="category">Print</span>
+					</div>
 
+					<div class="project-copy">
+						<h2>No Poverty Magazine Spreads</h2>
+						<p>A four page magazine spread presenting poverty statistics. Created as a school project in connection with the UN Global Goals.</p>
+						<div class="project-links">
+							<a class="project-link" href="tabloid ID Poverty8.pdf" target="_blank" rel="noopener">
+								Open PDF <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="video">
+					<div class="card-top">
+						<span class="project-number">11</span>
+						<span class="category">Video</span>
+					</div>
 
-        <div id="imageModal" class="modal">
-        <span class="close">&times;</span>
-        <div class="modal-content">
-            <img id="modalImage" src="" alt="Popup Image">
-        </div>
-    </div>
-    
-    <script src="scripts.js"></script>
-    <script>
-        $(document).ready(function(){
-            $(".image-container img").click(function(){
-                var imageUrl = $(this).attr("src");
-                $("#modalImage").attr("src", imageUrl);
-                $("#imageModal").css("display", "block");
-            });
-    
-            $(".close").click(function(){
-                $("#imageModal").css("display", "none");
-            });
-    
-            $(window).click(function(event) {
-                if (event.target == $("#imageModal")[0]) {
-                    $("#imageModal").css("display", "none");
-                }
-            });
-        });
-    </script>
-</body>
+					<div class="project-copy">
+						<h2>No Poverty Campaign</h2>
+						<p>A campaign created to accompany the No Poverty magazine spread, consisting of four posters and two videos about poverty in Canada.</p>
+						<div class="project-links">
+							<a class="project-link" href="PRINT SMALL POSTER.pdf" target="_blank" rel="noopener">
+								Open poster PDF <span aria-hidden="true">↗</span>
+							</a>
+							<a class="project-link" href="https://youtu.be/d8tmmdsSvUo" target="_blank" rel="noopener">
+								Watch video one <span aria-hidden="true">↗</span>
+							</a>
+							<a class="project-link" href="https://youtu.be/UZepSux7o7Q" target="_blank" rel="noopener">
+								Watch video two <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="typeface">
+					<div class="card-top">
+						<span class="project-number">12</span>
+						<span class="category">Typeface</span>
+					</div>
+					<div class="gallery">
+						<button class="gallery-image" type="button" aria-label="Enlarge DOMO DECO Custom Font image">
+							<img loading="lazy" src="images/projects/POSTER1.7jpg.jpg" alt="DOMO DECO Custom Font project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge DOMO DECO Custom Font image">
+							<img loading="lazy" src="images/projects/POSTER1.7jpg2.jpg" alt="DOMO DECO Custom Font project image">
+						</button>
+					</div>
+					<div class="project-copy">
+						<h2>DOMO DECO Custom Font</h2>
+						<p>An original Art Deco and occult inspired typeface created with Illustrator and FontLab. The accompanying double sided poster can be viewed in portrait or landscape orientation.</p>
+						<div class="project-links">
+							<a class="project-link" href="RIVER_CARLEY_DOMODECO.otf" target="_blank" rel="noopener">
+								Download OTF font <span aria-hidden="true">↗</span>
+							</a>
+							<a class="project-link" href="Carley_River_3003_Assn2.pdf" target="_blank" rel="noopener">
+								Open process booklet <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="logo">
+					<div class="card-top">
+						<span class="project-number">13</span>
+						<span class="category">Logo</span>
+					</div>
+
+					<div class="project-copy">
+						<h2>Story Mode</h2>
+						<p>Logo created for a clothing company.</p>
+						<div class="project-links">
+							<a class="project-link" href="https://comeplaystorymode.com" target="_blank" rel="noopener">
+								Visit website <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="logo">
+					<div class="card-top">
+						<span class="project-number">14</span>
+						<span class="category">Logo</span>
+					</div>
+
+					<div class="project-copy">
+						<h2>Stay Put</h2>
+						<p>Logo created for a contracting company.</p>
+						<div class="project-links">
+							<a class="project-link" href="https://stayput.ca/" target="_blank" rel="noopener">
+								Visit website <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="advertising">
+					<div class="card-top">
+						<span class="project-number">15</span>
+						<span class="category">Advertising</span>
+					</div>
+					<div class="gallery">
+						<button class="gallery-image" type="button" aria-label="Enlarge Samsung image">
+							<img loading="lazy" src="images/projects/SAMSUNG_groceryemail_1080x1080_EN.jpg" alt="Samsung project image">
+						</button>
+					</div>
+					<div class="project-copy">
+						<h2>Samsung</h2>
+						<p>An advertising email creative for Samsung.</p>
+						<div class="project-links">
+							<a class="project-link" href="SAMSUNG_groceryemail_1080x1080_EN.pdf" target="_blank" rel="noopener">
+								Open PDF <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="advertising">
+					<div class="card-top">
+						<span class="project-number">16</span>
+						<span class="category">Advertising</span>
+					</div>
+					<div class="gallery">
+						<button class="gallery-image" type="button" aria-label="Enlarge Google image">
+							<img loading="lazy" src="images/projects/GOOGLE_ds_HORIZONTAL_v1_EN.jpg" alt="Google project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Google image">
+							<img loading="lazy" src="images/projects/GOOGLE_ds_HORIZONTAL_v1_fr.jpg" alt="Google project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Google image">
+							<img loading="lazy" src="images/projects/GOOGLE_ds_veritcal_V3_en.jpg" alt="Google project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Google image">
+							<img loading="lazy" src="images/projects/GOOGLE_ds_veritcal_V3_fr.jpg" alt="Google project image">
+						</button>
+					</div>
+					<div class="project-copy">
+						<h2>Google</h2>
+						<p>Advertising creative developed for Google.</p>
+						<div class="project-links"></div>
+					</div>
+				</article>
+				<article class="project-card" data-category="advertising">
+					<div class="card-top">
+						<span class="project-number">17</span>
+						<span class="category">Advertising</span>
+					</div>
+					<div class="gallery">
+						<button class="gallery-image" type="button" aria-label="Enlarge Disney image">
+							<img loading="lazy" src="images/projects/tstand working document.jpg" alt="Disney project image">
+						</button>
+						<button class="gallery-image" type="button" aria-label="Enlarge Disney image">
+							<img loading="lazy" src="images/projects/tstand working document2.jpg" alt="Disney project image">
+						</button>
+					</div>
+					<div class="project-copy">
+						<h2>Disney</h2>
+						<p>Advertising creative developed for Disney.</p>
+						<div class="project-links">
+							<a class="project-link" href="tstand working document.pdf" target="_blank" rel="noopener">
+								Open PDF <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="video">
+					<div class="card-top">
+						<span class="project-number">18</span>
+						<span class="category">Video</span>
+					</div>
+
+					<div class="project-copy">
+						<h2>No Name Mobile</h2>
+						<p>A short video example created for No Name Mobile.</p>
+						<div class="project-links">
+							<a class="project-link" href="https://youtube.com/shorts/eIZ9sD3VsVs?feature=share" target="_blank" rel="noopener">
+								Watch video <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+				<article class="project-card" data-category="video">
+					<div class="card-top">
+						<span class="project-number">19</span>
+						<span class="category">Video</span>
+					</div>
+
+					<div class="project-copy">
+						<h2>The Mobile Shop</h2>
+						<p>A short video example created for The Mobile Shop.</p>
+						<div class="project-links">
+							<a class="project-link" href="https://youtube.com/shorts/SKghNXxBN5E" target="_blank" rel="noopener">
+								Watch video <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</section>
+		</main>
+		<footer class="footer">
+			<span>© River Carley</span>
+			<span>Independent creative practice</span>
+			<a href="mailto:">Get in touch ↗</a>
+		</footer>
+		<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+			<button class="lightbox-close" aria-label="Close image">×</button>
+			<img id="lightboxImage" alt="Expanded project image">
+		</div>
+		<script>
+			const filters=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.project-card')],count=document.getElementById('count');
+			filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(b=>b.classList.toggle('active',b===button));const f=button.dataset.filter;let n=0;cards.forEach(card=>{const show=f==='all'||card.dataset.category===f;card.hidden=!show;if(show)n++});count.textContent=String(n).padStart(2,'0')+' PROJECTS'}));
+			const lightbox=document.getElementById('lightbox'),lightboxImage=document.getElementById('lightboxImage');
+			document.querySelectorAll('.gallery-image img').forEach(img=>img.parentElement.addEventListener('click',()=>{lightboxImage.src=img.src;lightboxImage.alt=img.alt;lightbox.classList.add('open');document.body.style.overflow='hidden'}));
+			function closeLightbox(){lightbox.classList.remove('open');document.body.style.overflow='';lightboxImage.src=''}
+			lightbox.querySelector('.lightbox-close').addEventListener('click',closeLightbox);lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+		</script>
+	</body>
 </html>
