@@ -206,8 +206,45 @@ h1 {
     background:rgb(36, 36, 36);
     
 }
+.google-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+    clear: both;
+    position: relative;
+}
+
+.google-grid img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100%;
+    height: auto;
+}
+.samsung-grid img {
+    width: 20vw;
+    max-width: 20vw;
+    height: auto;
+    display: block;
+   margin: 20vh auto 0;
+}
 
 
+.samsung-grid img {
+    display: block;
+    width: 20vw;
+    height: auto;
+
+}
+
+.google-grid img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100%;
+    height: auto;
+}
 
 .container.active .speaker {
     width:4.5vw;
